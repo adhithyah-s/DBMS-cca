@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% from '_forms.html' import csrf,input,player_select,staff_select with context %}
+{% block title %}Buy tokens{% endblock %}{% block content %}<h1>Buy tokens</h1>
+<form class="panel counter" method="post">{{ csrf() }}{{ player_select(people) }}
+{{ staff_select(staff) }}
+{{ input('Amount paid (₹)','amount_paid','number','100','required min="10" step="10" max="99999990"') }}
+<p class="muted">₹10 buys one token. <output id="token-estimate"></output></p>
+<button>Load card</button></form>{% endblock %}

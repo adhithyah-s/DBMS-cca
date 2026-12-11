@@ -1,0 +1,6 @@
+.env
+.env.*
+static/vendor/
+.venv/
+__pycache__/
+graphify-out/

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% from '_forms.html' import table %}
+{% block content %}
+<div class="marquee"><div><h1>Floor overview</h1><div class="actions"><a class="btn btn-primary" href="/play">Record a play</a><a class="btn btn-outline-light" href="/buy-tokens">Buy tokens</a></div></div><div class="pixel-alien" aria-hidden="true"></div></div>
+<div class="metrics"><section><h2>Total sales</h2><strong>₹{{ '{:,.0f}'.format(stats.sales) }}</strong></section><section><h2>Active machines</h2><strong>{{ stats.active }}</strong></section><section><h2>Tickets issued today</h2><strong>{{ stats.issued }}</strong></section></div>
+<div class="split"><section class="panel"><h2>Recent activity</h2>{{ table(activity,[('name','Player'),('detail','Activity'),('happened','Time')]) }}</section>
+<section class="panel"><h2>Low-stock alerts</h2>{{ table(alerts,[('name','Prize'),('stock_qty','Left')],'All prizes have at least five units.') }}<a href="/prizes">Manage prizes →</a></section></div>
+{% endblock %}

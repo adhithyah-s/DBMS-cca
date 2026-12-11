@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% from '_forms.html' import csrf,input,player_select,staff_select with context %}
+{% block title %}Redeem a prize{% endblock %}{% block content %}<h1>Redeem a prize</h1>
+<form class="panel counter" method="post">{{ csrf() }}{{ player_select(people) }}
+{{ staff_select(staff) }}
+<label>Prize<select class="form-select" name="prize_id" required>{% for p in prizes %}<option value="{{ p.prize_id }}" data-cost="{{ p.ticket_cost }}">{{ p.name }} · {{ p.ticket_cost }} tickets · {{ p.stock_qty }} in stock</option>{% endfor %}</select></label>
+{{ input('Quantity','quantity','number','1','required min="1"') }}<output id="claim-estimate"></output>
+<button>Redeem tickets</button></form>{% endblock %}

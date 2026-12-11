@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% from '_forms.html' import table %}
+{% block title %}{{ player.name }}{% endblock %}{% block content %}<a href="/players">← Players</a><h1>{{ player.name }}</h1><p>{{ player.phone }}{% if player.email %} · {{ player.email }}{% endif %}</p>
+<div class="metrics"><section><h2>Card balance</h2><strong>{{ player.card_balance }} tokens</strong></section><section><h2>Available tickets</h2><strong>{{ player.total_tickets }}</strong></section></div>
+<section class="panel"><h2>Session history</h2>{{ table(plays,[('play_time','Time'),('machine','Machine'),('score','Score'),('tokens_charged','Tokens spent'),('tickets_won','Tickets won')]) }}</section>
+<section class="panel"><h2>Prize receipts</h2>{{ table(receipts,[('receipt','Receipt'),('redeemed_at','Time'),('prize','Prize'),('quantity','Qty'),('tickets_spent','Tickets spent'),('staff','Staff')]) }}</section>{% endblock %}

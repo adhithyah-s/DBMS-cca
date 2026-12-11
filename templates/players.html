@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% from '_forms.html' import csrf,input with context %}
+{% block title %}Players{% endblock %}{% block content %}<h1>Players</h1>
+<div class="split"><section class="panel"><form class="search" method="get"><label>Search by name or phone<input class="form-control" type="search" name="q" value="{{ q }}"></label><button>Search</button></form>
+<div class="table-responsive"><table class="table"><thead><tr><th>Player</th><th>Phone</th><th>Tokens</th><th>Tickets</th></tr></thead><tbody>
+{% for p in people %}<tr><td><a href="{{ url_for('player_detail',player_id=p.player_id) }}">{{ p.name }}</a></td><td>{{ p.phone }}</td><td>{{ p.card_balance }}</td><td>{{ p.total_tickets }}</td></tr>{% else %}<tr><td colspan="4">No matching players.</td></tr>{% endfor %}
+</tbody></table></div></section><section class="panel"><h2>Issue a player card</h2><form method="post">{{ csrf() }}
+{{ input('Name','name',extra='required maxlength="80"') }}{{ input('Phone','phone','tel',extra='required maxlength="20"') }}{{ input('Email (optional)','email','email',extra='maxlength="254"') }}<button>Create card</button></form></section></div>{% endblock %}

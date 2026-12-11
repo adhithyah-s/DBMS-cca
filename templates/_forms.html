@@ -1,0 +1,16 @@
+{% macro csrf() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
+{% macro input(label,name,type='text',value='',extra='') %}
+<label>{{ label }}<input class="form-control" name="{{ name }}" type="{{ type }}" value="{{ value }}" {{ extra|safe }}></label>
+{% endmacro %}
+{% macro player_select(people) %}
+<label>Player card<select class="form-select" name="player_id" required>
+{% for p in people %}<option value="{{ p.player_id }}">{{ p.name }} · {{ p.card_balance }} tokens · {{ p.total_tickets }} tickets</option>{% endfor %}
+</select></label>{% endmacro %}
+{% macro staff_select(staff) %}<label>Staff member<select class="form-select" name="staff_id" required>
+{% for s in staff %}<option value="{{ s.staff_id }}">{{ s.name }} · {{ s.role }}</option>{% endfor %}
+</select></label>{% endmacro %}
+{% macro table(rows,columns,empty='No records yet.') %}
+{% if rows %}<div class="table-responsive"><table class="table"><thead><tr>{% for key,label in columns %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead><tbody>
+{% for row in rows %}<tr>{% for key,label in columns %}<td>{{ row[key] }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="muted">{{ empty }}</p>{% endif %}
+{% endmacro %}

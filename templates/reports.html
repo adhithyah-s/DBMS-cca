@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% from '_forms.html' import table %}
+{% block title %}Reports{% endblock %}{% block content %}<h1>Arcade reports</h1>
+<section class="panel"><h2>Machine revenue</h2><p class="muted">Value of tokens spent on each cabinet, at ₹10 per token.</p>
+<div class="chart"><canvas id="revenue-chart" aria-label="Revenue by machine in rupees. Exact values appear in the following table." role="img"></canvas></div>
+<script id="revenue-data" type="application/json">{{ revenue|tojson }}</script><script defer src="{{ url_for('static',filename='vendor/chart.umd.js') }}"></script>
+{{ table(revenue,[('name','Machine'),('plays','Plays'),('revenue_rs','Revenue (₹)')]) }}</section>
+<div class="report-grid"><section class="panel"><h2>Ticket leaderboard</h2>{{ table(leaders,[('name','Player'),('total_tickets','Available tickets')]) }}</section>
+<section class="panel"><h2>Popular prizes</h2>{{ table(popular,[('name','Prize'),('units_redeemed','Units claimed')]) }}</section>
+<section class="panel"><h2>Low-stock prizes</h2>{{ table(low,[('name','Prize'),('stock_qty','Units left')]) }}</section>
+<section class="panel"><h2>Players who never redeemed</h2>{{ table(waiting,[('name','Player'),('total_tickets','Available tickets')]) }}</section></div>{% endblock %}

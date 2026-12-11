@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% from '_forms.html' import csrf,input with context %}
+{% macro editor(p) %}<form method="post">{{ csrf() }}{% if p %}<input type="hidden" name="prize_id" value="{{ p.prize_id }}">{% endif %}
+{{ input('Prize name','name',value=p.name if p else '',extra='required maxlength="80"') }}{{ input('Category','category',value=p.category if p else '',extra='required maxlength="40"') }}
+{{ input('Ticket cost','ticket_cost','number',p.ticket_cost if p else '', 'required min="1"') }}{{ input('Stock quantity','stock_qty','number',p.stock_qty if p else '', 'required min="0"') }}<button>Save prize</button></form>{% endmacro %}
+{% block title %}Prize counter{% endblock %}{% block content %}<h1>Prize counter</h1><details class="panel counter"><summary>Add a prize</summary>{{ editor(none) }}</details>
+<div class="prize-grid">{% for p in prizes %}<article class="panel prize"><span class="muted">{{ p.category }}</span><h2>{{ p.name }}</h2><p class="price">{{ p.ticket_cost }} tickets</p><p class="{{ 'low' if p.stock_qty < 5 }}">{{ p.stock_qty }} in stock</p><details><summary>Edit prize</summary>{{ editor(p) }}</details></article>{% endfor %}</div>{% endblock %}

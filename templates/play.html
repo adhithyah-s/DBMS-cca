@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% from '_forms.html' import csrf,input,player_select,staff_select with context %}
+{% block title %}Record a play{% endblock %}{% block content %}<h1>Record a play</h1>
+<form class="panel counter" method="post">{{ csrf() }}{{ player_select(people) }}
+<label>Machine<select class="form-select" name="machine_id" required>{% for m in machines %}<option value="{{ m.machine_id }}">{{ m.name }} · {{ m.cost_per_play }} tokens · {{ m.status }}</option>{% endfor %}</select></label>
+{{ input('Score','score','number','','required min="0" max="2147483647"') }}
+<p class="muted">Every 10 points earns one ticket. Scores of 1,000 or more earn 50 extra tickets.</p><output id="ticket-estimate"></output>
+<button>Record play</button></form>{% endblock %}
