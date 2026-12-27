@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% from '_forms.html' import csrf with context %}
+{% block title %}Operator sign in{% endblock %}
+{% block content %}
+<h1>Operator sign in</h1>
+<form class="panel counter" method="post">
+  {{ csrf() }}
+  {% if unavailable %}<p role="alert" class="alert alert-warning">The arcade database is awaiting setup. Please try again later.</p>{% endif %}
+  {% if invalid %}<p role="alert" class="alert alert-danger">Incorrect access code. Try again.</p>{% endif %}
+  <label>Access code
+    <input class="form-control" name="code" type="password" autocomplete="current-password" required>
+  </label>
+  <button>Sign in</button>
+</form>
+{% endblock %}

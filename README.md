@@ -51,6 +51,23 @@ $base = Join-Path $lab 'mysql-8.4.8-winx64'
 
 For a permanent installation or another computer, follow the fresh setup above. Clearing Windows temporary files can remove the prepared server and its data.
 
+## Vercel and the shared SQL terminal
+
+Vercel serves the Flask object in `app.py`. Set `ARCADE_HOSTED=1`, a random `SECRET_KEY` (at least 32 characters), and a separate `ARCADE_ACCESS_CODE` (at least 24 random ASCII characters) in the project's production environment. Use the same signing key across workers. Rotate the signing key to invalidate existing sessions. All operators with the code have access to player information and counter operations.
+
+Set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` on Vercel and in your ignored local `.env.cloud`. Remote MySQL connections verify the server certificate and hostname. Keep the original local `.env` for offline use. The local database and cloud database are independent after migration.
+
+To migrate an existing arcade, create the tables with `schema.sql` on a fresh MySQL database. Copy the data including IDs and historical costs before installing `procedures.sql`, so play triggers cannot debit the cards twice. Skip the demo seed during migration. Verify all rows, three triggers, two procedures and four views before switching traffic. On Linux use the exact table names from the schema.
+
+Run `python cloud_sql.py` in the project environment to open the MySQL client on the shared database. The banner identifies the host and schema. Run a query again after submitting an online form to see the latest committed values. An existing result grid is a snapshot.
+
+```sql
+SELECT player_id, name, card_balance, total_tickets FROM Player ORDER BY player_id;
+SELECT session_id, player_id, machine_id, score, tickets_won, play_time
+FROM Game_Session ORDER BY session_id DESC LIMIT 5;
+SELECT * FROM Redemption ORDER BY redemption_id DESC LIMIT 5;
+```
+
 ## Operator pages
 
 | Page | Work performed |

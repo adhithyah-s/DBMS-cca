@@ -6,6 +6,7 @@ from flask import Flask, abort, flash, g, redirect, render_template, request, se
 from mysql.connector import Error as DatabaseError
 
 from db import close_db, connection, execute, rows
+from online import enable_online_access
 
 app = Flask(__name__)
 app.secret_key = os.environ["SECRET_KEY"]
@@ -234,6 +235,9 @@ def reports():
         waiting=rows("""SELECT player_id,name,total_tickets FROM Player p WHERE NOT EXISTS
             (SELECT 1 FROM Redemption r WHERE r.player_id=p.player_id) ORDER BY name"""))
 
+
+if os.getenv("VERCEL") == "1" or os.getenv("ARCADE_HOSTED") == "1":
+    enable_online_access(app)
 
 if __name__ == "__main__":
     app.run()

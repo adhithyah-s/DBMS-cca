@@ -1,0 +1,10 @@
+.env*
+.git/
+.venv/
+__pycache__/
+graphify-out/
+tests/
+*.sql
+*.ps1
+README.md
+cloud_sql.py
